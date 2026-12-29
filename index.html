@@ -71,6 +71,34 @@ map.addControl(
 new maplibregl.NavigationControl(),
 'top-right'
 );
+  map.on('load', function() {
+
+map.addSource('kashmir-boundary', {
+type: 'geojson',
+data: 'kashmir.full.geo.json'
+});
+
+map.addLayer({
+id: 'kashmir-fill',
+type: 'fill',
+source: 'kashmir-boundary',
+paint: {
+'fill-color': '#78966b',
+'fill-opacity': 0.18
+}
+});
+
+map.addLayer({
+id: 'kashmir-outline',
+type: 'line',
+source: 'kashmir-boundary',
+paint: {
+'line-color': '#244b35',
+'line-width': 2.5
+}
+});
+
+});
 </script>
 </body>
 </html>
