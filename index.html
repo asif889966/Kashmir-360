@@ -1,108 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KASHMIR 360</title>
-<script src="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Cesium.js"></script>
-<link href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KASHMIR 360°</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+
 <style>
-html,body,#map{
-width:100%;
-height:100%;
-margin:0;
-padding:0;
-overflow:hidden;
+* {
+box-sizing: border-box;
 }
-#title{
-position:absolute;
-z-index:2;
-top:15px;
-left:15px;
-background:#102b3a;
-color:white;
-padding:12px;
-border-radius:10px;
-font-family:Arial;
+
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #e9eee5;
 }
-#title h2{margin:0;}
-#title p{margin:5px 0 0;font-size:12px;}
+
+header {
+background: #244b35;
+color: white;
+padding: 16px;
+text-align: center;
+}
+
+header h2 {
+margin: 0;
+letter-spacing: 2px;
+}
+
+header p {
+margin: 6px 0 0;
+font-size: 13px;
+}
+
+#map {
+width: 100%;
+height: calc(100vh - 75px);
+}
 </style>
 </head>
+
 <body>
 
-<div id="title">
+<header>
 <h2>KASHMIR 360°</h2>
-<p>Explore Kashmir in 3D</p>
-</div>
+<p>Explore the Kashmir region</p>
+</header>
 
 <div id="map"></div>
+  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 
 <script>
-const viewer=new Cesium.Viewer("map",{
-baseLayerPicker:false,
-animation:false,
-timeline:false,
-geocoder:false,
-homeButton:true,
-sceneModePicker:true
+const map = new maplibregl.Map({
+container: 'map',
+style: 'https://tiles.openfreemap.org/styles/liberty',
+center: [76.0, 34.5],
+zoom: 5.5,
+minZoom: 5,
+maxZoom: 16,
+maxBounds: [
+[72.0, 32.0],
+[80.5, 37.5]
+]
 });
 
-viewer.imageryLayers.removeAll();
-viewer.imageryLayers.addImageryProvider(
-new Cesium.OpenStreetMapImageryProvider({
-url:"https://tile.openstreetmap.org/"
-})
+map.addControl(
+new maplibregl.NavigationControl(),
+'top-right'
 );
-
-const places=[
-["Srinagar",74.7973,34.0837],
-["Baramulla",74.3636,34.2090],
-["Sopore",74.4711,34.3000],
-["Kupwara",74.2644,34.5262],
-["Gulmarg",74.3805,34.0484],
-["Pahalgam",75.3180,34.0161],
-["Sonamarg",75.2930,34.3050],
-["Muzaffarabad",73.4711,34.3700],
-["Gilgit",74.3080,35.9200],
-["Skardu",75.6330,35.2970],
-["Kargil",76.1340,34.5530]
-];
-
-places.forEach(p=>{
-viewer.entities.add({
-name:p[0],
-position:Cesium.Cartesian3.fromDegrees(p[1],p[2]),
-point:{
-pixelSize:9,
-color:Cesium.Color.CYAN,
-outlineColor:Cesium.Color.WHITE,
-outlineWidth:2
-},
-label:{
-text:p[0],
-font:"14px Arial",
-fillColor:Cesium.Color.WHITE,
-outlineColor:Cesium.Color.BLACK,
-outlineWidth:2,
-style:Cesium.LabelStyle.FILL_AND_OUTLINE
-}
-});
-});
-viewer.camera.setView({
-  destination: Cesium.Cartesian3.fromDegrees(
-    74.8, 34.1, 400000
-  ),
-  orientation: {
-    heading: 0,
-    pitch: Cesium.Math.toRadians(-90),
-    roll: 0
-  }
-});
-
-viewer.scene.screenSpaceCameraController.maximumZoomDistance = 2000000;
-
 </script>
 </body>
 </html>
-
