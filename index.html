@@ -89,16 +89,20 @@ style:Cesium.LabelStyle.FILL_AND_OUTLINE
 }
 });
 });
-viewer.camera.flyTo({
-destination: Cesium.Cartesian3.fromDegrees(
-74.8, 34.5, 450000
-),
-orientation: {
-heading: 0,
-pitch: Cesium.Math.toRadians(-45),
-roll: 0
-}
+viewer.camera.setView({
+  destination: Cesium.Cartesian3.fromDegrees(
+    74.8, 34.5, 300000
+  ),
+  orientation: {
+    heading: 0,
+    pitch: Cesium.Math.toRadians(-45),
+    roll: 0
+  }
 });
 
-viewer.scene.screenSpaceCameraController.maximumZoomDistance = 1200000;
+viewer.scene.screenSpaceCameraController.maximumZoomDistance = 600000;
+
+</script>
+</body>
+</html>
 
